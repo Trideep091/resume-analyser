@@ -25,7 +25,7 @@ export const useAuth = ()=>{
     const handleRegister = async ({username,email,password})=>{
         setLoading(true)
         try{
-            const data = await register({username, mail, password})
+            const data = await register({username, email, password})
             setUser(data.user)
         }
         catch(err){
@@ -51,9 +51,13 @@ export const useAuth = ()=>{
     useEffect(()=>{
         
         const getAndSetUser = async()=>{
-            const data = await getMe()
-            setUser(data.user)
-            setLoading(false)
+            try{
+                const data = await getMe()
+                setUser(data?.user??null)
+            }
+            finally{
+                setLoading(false)
+            }
         }
 
         getAndSetUser()
