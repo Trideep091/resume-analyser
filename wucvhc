@@ -1,0 +1,26 @@
+{
+  candidate_name: 'Rahul Verma',
+  job_title: 'Software Developer',
+  evaluation_date: '2023-10-25',
+  overall_score: 85,
+  recommendation: 'Hire',
+  summary: 'Rahul Verma is a motivated Computer Science undergraduate with a solid foundation in programming languages like Java, Python, and C++, along with practical web development experience. His technical skills and projects align well with the Software Developer position.',
+  skills_assessment: [
+    'Programming Languages (Java, Python, C++): Strong',
+    'Web Technologies (HTML, CSS, JavaScript, React.js): Good',
+    'Database Management (MySQL, MongoDB): Moderate',
+    'Data Structures and Algorithms: Good',
+    'Version Control (Git, GitHub): Basic'
+  ],
+  strengths: [
+    'Strong foundational knowledge in multiple programming languages.',
+    'Practical internship experience in web development.',
+    'Demonstrated project portfolio including a Student Management System and Weather Forecast Application.',
+    'Good soft skills, particularly problem-solving and teamwork.'
+  ],
+  areas_for_improvement: [
+    'Needs more advanced exposure to database optimization.',
+    'Could benefit from deeper experience with enterprise frameworks like Spring Boot.'
+  ],
+  interview_notes: 'The candidate communicated clearly and showed great enthusiasm for continuous learning. He answered technical questions regarding object-oriented programming and basic algorithms satisfactorily.'
+}

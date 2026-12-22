@@ -8,7 +8,7 @@ const ai = new GoogleGenAI({
 
 async function invokeGeminiAi(){
     const response=await ai.models.generateContent({
-        model: "gemini-3.5-flash-lite",
+        model: "gemini-3-flash-review",
         contents: "Hello gemini: Explain what is Interview?"
     })
     console.log(response.text);
@@ -16,9 +16,9 @@ async function invokeGeminiAi(){
 
 const interviewReportSchema = z.object({
     technicalQuestions: z.array(z.object({
-        question: z.string().description("The technical questions that can be asked in the interview"),
-        intention: z.string().description("The intention of interviewer behind asking this question"),
-        answer: z.string().description("How to answer this question, what points to cover, what approach to take etc")
+        question: z.string().describe("The technical questions that can be asked in the interview"),
+        intention: z.string().describe("The intention of interviewer behind asking this question"),
+        answer: z.string().describe("How to answer this question, what points to cover, what approach to take etc")
     })).describe("Technical questions that can be asked in the interview along with their intention and how to answer them"),
     behavioralQuestions: z.array(z.object({
         question: z.string().describe("The technical question can be asked in the interview"),
@@ -38,7 +38,25 @@ const interviewReportSchema = z.object({
 
 })
 
-async function generateInterviewReport({report,selfDescription, jobDescription}){
+async function generateInterviewReport({resume, selfDescription, jobDescription}){
+    const prompt =`Generate an interview report for a candidate with the following details:
+        Resume: ${resume}
+        Self Description: ${selfDescription}
+        Job Description: ${jobDescription}
+    `
+    const response = await ai.models.generateContent({
 
+        model: "gemini-3-flash-review",
+        contents: prompt,
+        config:{
+            responseMimeType: "application/json",
+            responseSchema: zodToJsonSchema(interviewReportSchema)
+        }
+    })
+
+    
+
+    return JSON.parse(response.text)
 }
-module.exports = invokeGeminiAi
+// module.exports = invokeGeminiAi
+module.exports=generateInterviewReport
